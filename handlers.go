@@ -8,8 +8,8 @@ import (
 	"time"
 )
 
-// cacheMaxAge is how long clients may cache successful /title and /image
-// responses.
+// cacheMaxAge is how long clients may cache successful /api/v1/title
+// and /api/v1/image responses.
 const cacheMaxAge = time.Hour
 
 // cacheControlValue is precomputed from cacheMaxAge for the Cache-Control header.
@@ -18,8 +18,8 @@ var cacheControlValue = "public, max-age=" + strconv.Itoa(int(cacheMaxAge.Second
 // newMux wires up all routes using net/http method+path patterns.
 func newMux() *http.ServeMux {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /title", handleTitle)
-	mux.HandleFunc("GET /image", handleImage)
+	mux.HandleFunc("GET /api/v1/title", handleTitle)
+	mux.HandleFunc("GET /api/v1/image", handleImage)
 	mux.HandleFunc("GET /healthz", handleHealthz)
 	mux.HandleFunc("GET /{$}", handleIndex)
 	return mux
@@ -74,9 +74,9 @@ func handleHealthz(w http.ResponseWriter, _ *http.Request) {
 func handleIndex(w http.ResponseWriter, _ *http.Request) {
 	const usage = `metatags - extract metadata from a remote HTML page
 
-GET /title?url=<page-url>   page title as text/plain
-GET /image?url=<page-url>   302 redirect to the page image
-GET /healthz                health check
+GET /api/v1/title?url=<page-url>   page title as text/plain
+GET /api/v1/image?url=<page-url>   302 redirect to the page image
+GET /healthz                       health check
 `
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	_, _ = w.Write([]byte(usage))

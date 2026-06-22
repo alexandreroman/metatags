@@ -37,10 +37,10 @@ make run
 The server listens on port `8080` by default. Try it:
 
 ```bash
-curl "http://localhost:8080/title?url=https://example.com"
+curl "http://localhost:8080/api/v1/title?url=https://example.com"
 # Example Domain
 
-curl -i "http://localhost:8080/image?url=https://github.com"
+curl -i "http://localhost:8080/api/v1/image?url=https://github.com"
 # HTTP/1.1 302 Found
 # Location: https://...
 ```
@@ -61,12 +61,12 @@ non-root user. The server listens on `PORT` (default `8080`).
 
 All endpoints take the target page as a `url` query parameter.
 
-| Endpoint              | Description                                  |
-| --------------------- | -------------------------------------------- |
-| `GET /title?url=…`    | Page title as `text/plain`.                  |
-| `GET /image?url=…`    | `302` redirect to the page's preview image.  |
-| `GET /healthz`        | Liveness check, returns `ok`.                |
-| `GET /`               | Usage summary.                               |
+| Endpoint                  | Description                                 |
+| ------------------------- | ------------------------------------------- |
+| `GET /api/v1/title?url=…` | Page title as `text/plain`.                 |
+| `GET /api/v1/image?url=…` | `302` redirect to the page's preview image. |
+| `GET /healthz`            | Liveness check, returns `ok`.               |
+| `GET /`                   | Usage summary.                              |
 
 Responses use these status codes:
 
@@ -90,7 +90,7 @@ tokenizer, and stops as soon as the needed metadata is found (or the
 
 ```mermaid
 graph TD
-    A[Client] -->|GET /title or /image| B[HTTP server]
+    A[Client] -->|GET /api/v1/title or /api/v1/image| B[HTTP server]
     B --> C[Fetch upstream page]
     C --> D[Stream-parse HTML head]
     D -->|title / image| B
