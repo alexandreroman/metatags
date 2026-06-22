@@ -5,3 +5,6 @@
 # Local environment overrides
 .env
 .env.local
+
+# Superpowers working docs (specs/plans) — not version-controlled
+/docs/
