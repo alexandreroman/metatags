@@ -1,0 +1,11 @@
+.git
+.env
+.env.local
+*.md
+tmp/
+.air.toml
+/metatags
+*.test
+*.out
+dist/
+bin/
