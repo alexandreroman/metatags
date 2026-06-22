@@ -1,0 +1,7 @@
+# Build artifacts
+/metatags
+/tmp/
+
+# Local environment overrides
+.env
+.env.local
