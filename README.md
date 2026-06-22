@@ -45,6 +45,18 @@ curl -i "http://localhost:8080/image?url=https://github.com"
 # Location: https://...
 ```
 
+## Container image
+
+Multi-arch images (`linux/amd64`, `linux/arm64`) are published to
+GitHub Container Registry on every push to `main`:
+
+```bash
+docker run --rm -p 8080:8080 ghcr.io/alexandreroman/metatags:latest
+```
+
+The image is built from a distroless static base and runs as a
+non-root user. The server listens on `PORT` (default `8080`).
+
 ## Usage
 
 All endpoints take the target page as a `url` query parameter.
