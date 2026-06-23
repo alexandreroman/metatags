@@ -82,6 +82,12 @@ func logging(logger *slog.Logger, next http.Handler) http.Handler {
 
 		next.ServeHTTP(rec, r)
 
+		// Skip logging health-check requests: frequent liveness/readiness probes
+		// would otherwise flood the logs with noise.
+		if r.URL.Path == "/healthz" {
+			return
+		}
+
 		logger.Info("request",
 			"method", r.Method,
 			"path", r.URL.Path,
